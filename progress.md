@@ -6,43 +6,51 @@ AML plugin for GTA San Andreas Android:
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-This project is a UI presentation/restyling plugin only. It must preserve native gameplay data and behavior. No external texture assets are planned.
+The project only restyles existing UI. It must preserve original gameplay data and behavior. No external texture assets are planned.
 
-## In-scope features
+## Exact feature scope
 
-- [x] Information text module: guarded native CFont hook with PC-like font style, outline, and shadow.
-- [x] Selector menu module: styles the existing clothing selector/list in the native clothes-selection context.
-- [x] Race HUD module: restyles lower-right position/time text and draws a native-rendered backing panel.
+1. Information text — PC-like presentation for native on-screen information text.
+2. Selector menu — PC-like presentation for the existing selector list.
+3. Race HUD — PC-like lower-right race position and timer.
 
-## Explicitly excluded — do not implement
+## Explicitly excluded
 
-- [x] Keep the top-right health/health-bar HUD untouched.
-- [x] Keep the top-right weapon icon and weapon HUD untouched.
-- [x] Keep radar/minimap, markers, and radar layout untouched.
+- Top-right health/health-bar HUD.
+- Top-right weapon icon and weapon HUD.
+- Radar/minimap, markers, and radar layout.
 
-The initially-added HealthHud module has been removed from source and build configuration.
+No code should hook, draw over, reposition, or otherwise modify these elements.
 
-## Foundation
+## Current diagnostic build: 0.1.2 SAFE BOOT
 
-- [x] AML plugin metadata and GTA SA package restriction.
-- [x] AML and AML PSDK pinned as Git submodules.
-- [x] NDK configuration for ARM32 and ARM64.
-- [x] PSDK BYBIT profiles used for version-dependent game data/functions.
-- [x] Built-in fonts and RenderWare drawing only; no extra textures.
-- [x] Build configuration no longer compiles or registers a health HUD module.
-- [x] Build ARM32 with Android NDK (GitHub Actions run #2 passed; .so artifact uploaded).
-- [x] Build ARM64 with Android NDK (GitHub Actions run #2 passed; .so artifact uploaded).
-- [ ] Runtime test on GTA SA 2.00 ARM32.
-- [ ] Runtime test on GTA SA 2.10 ARM64.
-- [ ] Verify selector classification and text styling on multiple aspect ratios.
-- [ ] Verify race HUD detection does not affect unrelated lower-right text.
+- [x] Removed the mistakenly-added HealthHud source module.
+- [x] Removed all feature hook installation calls from startup.
+- [x] Excluded experimental UI-hook translation units from the NDK build.
+- [x] Kept AML registration and logger only.
+- [ ] Confirm GTA SA 2.00 ARM32 reaches the front-end menu using the new safe-build artifact.
+- [ ] Confirm GTA SA 2.10 ARM64 reaches the front-end menu using the new safe-build artifact.
 
-## Validation notes
+The 0.1.2 diagnostic build intentionally has no visible UI changes. It is only to confirm that the AML plugin registration/bootstrap itself is safe.
 
-The current source is an initial implementation, not a release-certified plugin. Information text uses a symbol-checked CFont hook. Selector styling is gated by the game's ClothesPrices shopping context. Race text is currently classified by its lower-right screen position; runtime testing must confirm that this is sufficiently specific for the target races.
+## Build validation
 
-No implementation should read, draw over, reposition, or otherwise modify the excluded health/weapon HUD or radar.
+- [x] Earlier CI build passed ARM32 (armeabi-v7a).
+- [x] Earlier CI build passed ARM64 (arm64-v8a).
+- [ ] Rebuild safe mode for ARM32.
+- [ ] Rebuild safe mode for ARM64.
+
+Earlier build success only confirmed compilation. It did not prove in-game startup or rendering stability.
+
+## Next isolated activation sequence
+
+After safe boot is confirmed in-game:
+1. Information text hook only.
+2. Selector menu styling, reusing the verified text path.
+3. Race HUD styling with a specific race-state guard.
+
+Each step must boot to the game menu before the next is enabled.
 
 ## Latest update
 
-Removed the mistakenly-added HealthHud source module and its build/startup references. Corrected README and progress scope to three requested UI groups only. Added a dual-ABI Android NDK CI workflow; both ABI build jobs passed in [GitHub Actions run #2](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52963982058). Runtime checks in GTA SA remain pending.
+Reported issue: GTA SA 2.00 ARM32 stays on a black screen when the plugin is installed. Added a 0.1.2 safe-bootstrap build with all game/UI hooks disabled to isolate the startup failure. Runtime confirmation is still pending.
