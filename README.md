@@ -28,7 +28,7 @@ No external texture pack, custom font, or replacement UI image is required. The 
 
 ## Current build: 0.1.3 — Information Text Phase 1
 
-The 0.1.2 safe bootstrap was confirmed by the user to reach the game menu. Version 0.1.3 now enables **only** the information-text feature.
+The 0.1.2 safe bootstrap was confirmed by the user to reach the game menu. Version 0.1.3 now enables **only** the information-text feature. Its ARM32 and ARM64 builds passed in [GitHub Actions run 52966086696](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966086696); downloadable artifacts are attached to that run.
 
 The text hook:
 - Changes styling only for text drawn in the bottom-centre information/subtitle region.
