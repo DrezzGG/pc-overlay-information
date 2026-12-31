@@ -1,6 +1,6 @@
 # PC Overlay Information
 
-Native AML plugin for GTA San Andreas Android. It restyles only the requested information text, selector menu, and race HUD into a PC-like presentation while preserving the game's original gameplay state and data.
+Native AML plugin for GTA San Andreas Android. The project target is to restyle only three existing UI groups into a PC-like presentation while preserving the game's gameplay state and data.
 
 ## Exact feature scope
 
@@ -10,23 +10,27 @@ Native AML plugin for GTA San Andreas Android. It restyles only the requested in
 
 ## Explicitly out of scope
 
-The following must remain exactly as provided by the original game:
+These original game elements must remain untouched:
 - Top-right health/health-bar HUD.
 - Top-right weapon icon and weapon HUD.
 - Radar/minimap and its markers.
 
 No hooks, overlays, replacements, or layout changes should be added for those elements.
 
-## Assets
+## Assets and rendering
 
-No external texture pack, custom font, or replacement UI images are required. The implementation uses GTA SA's built-in font and native RenderWare drawing functions only.
+No external texture pack, custom font, or replacement UI images are required. The intended implementation uses GTA SA's built-in font and native RenderWare drawing functions only.
 
 ## Targets
 
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-The official AML Plugin SDK provides BYBIT profiles for these versions. The PSDK is included as a pinned Git submodule, alongside the official AML repository.
+## Current safety build: 0.1.2
+
+Version 0.1.2 is a **safe bootstrap build**. It registers with AML but intentionally installs no gameplay/UI hooks. This is to isolate the startup black-screen issue reported on GTA SA 2.00 ARM32. The three requested UI features are temporarily inactive in this diagnostic build.
+
+Once the game reaches its front-end menu with this build, the UI features will be re-enabled one at a time, starting with information text. Do not use previous artifacts from earlier workflow runs for this test.
 
 ## Clone
 
@@ -47,6 +51,4 @@ Windows PowerShell:
     $env:ANDROID_NDK_HOME = "C:\path\to\android-ndk"
     .\build.ps1
 
-## Status
-
-The initial three-feature AML implementation is on branch feature/aml-pc-ui. Both ABI builds and runtime tests on GTA SA 2.00 and 2.10 remain pending. See progress.md.
+See progress.md for build and runtime validation status.
