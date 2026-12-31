@@ -4,9 +4,9 @@ Native AML plugin for GTA San Andreas Android. The target is a PC-like restyle o
 
 ## Exact scope
 
-1. **Information text** — PC-like presentation for native bottom-centre information/subtitle text.
-2. **Selector menu** — PC-like presentation for the existing clothing selector/list.
-3. **Race HUD** — PC-like lower-right race position and timer panel.
+1. Information text — PC-like presentation for native bottom-centre information/subtitle text.
+2. Selector menu — PC-like presentation for the existing clothing selector/list.
+3. Race HUD — PC-like lower-right race position and timer panel.
 
 ## Explicit exclusions
 
@@ -26,19 +26,17 @@ No external texture pack, custom font, or replacement UI image is required. The 
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-## Selector preview builds
+## Test variants
 
-The standard build uses `PC_OVERLAY_ENABLE_SELECTOR=0` and activates Information Text only.
+The CI matrix publishes separate ABI artifacts for three isolated variants:
 
-An additional compile-time preview uses `PC_OVERLAY_ENABLE_SELECTOR=1`. It styles the left-side text only while the native shopping system reports `ClothesPrices`; other shop screens and ordinary menus are passed through unchanged.
+- baseline: Information Text only. Use this as the lowest-risk test build.
+- selector: Information Text + clothes selector styling. Detection requires the native shopping state ClothesPrices and left-side list coordinates.
+- race: Information Text + Race HUD preview. Detection requires a numeric position string n/n or timer string m:ss in the lower-right race-panel region.
 
-CI publishes four artifacts:
-- `selector-0`: Information Text only; use this as the safe Phase 1 baseline.
-- `selector-1`: Information Text + clothing selector preview; only use after confirming the baseline is stable.
+Selector and race previews are separate; they are not combined. Each variant uses native GTA font/rendering and adds no external textures.
 
-## Race HUD
-
-Race HUD remains disabled. The current coordinate-only classifier is too broad to enable safely; it must be replaced with a race-context-specific detector before it is compiled into an installable test build.
+The race detector passes all unrelated text through unchanged. It is not yet runtime-verified against the supplied race screenshot.
 
 ## Build
 
