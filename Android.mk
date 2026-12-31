@@ -12,7 +12,6 @@ endif
 
 LOCAL_SRC_FILES := \
     src/main.cpp \
-    src/panels/HealthHud.cpp \
     src/panels/InfoText.cpp \
     src/panels/SelectorMenu.cpp \
     src/panels/RaceHud.cpp \
