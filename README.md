@@ -1,15 +1,25 @@
 # PC Overlay Information
 
-Native AML plugin for GTA San Andreas Android. It restyles four existing game UI elements into a PC-like presentation while preserving the game's original gameplay state and information.
+Native AML plugin for GTA San Andreas Android. It restyles only the requested information text, selector menu, and race HUD into a PC-like presentation while preserving the game's original gameplay state and data.
 
 ## Exact feature scope
 
-1. Health information HUD — PC-like health and armour bars, driven by the live player values.
-2. Information text — PC-like typography, outline and shadow for native on-screen information text.
-3. Selector menu — PC-like typography for the existing clothes selector/list.
-4. Race HUD — PC-like lower-right position/time presentation, keeping the game's native race values.
+1. **Information text** — PC-like typography, outline, shadow, and presentation for native on-screen information text.
+2. **Selector menu** — PC-like presentation for the existing selector/list shown in the clothing selection screen.
+3. **Race HUD** — PC-like lower-right race position and timer panel, using the game's native values.
 
-No external texture pack or replacement UI images are required. The implementation uses the game's built-in font and RenderWare rectangle/sprite drawing functions.
+## Explicitly out of scope
+
+The following must remain exactly as provided by the original game:
+- Top-right health/health-bar HUD.
+- Top-right weapon icon and weapon HUD.
+- Radar/minimap and its markers.
+
+No hooks, overlays, replacements, or layout changes should be added for those elements.
+
+## Assets
+
+No external texture pack, custom font, or replacement UI images are required. The implementation uses GTA SA's built-in font and native RenderWare drawing functions only.
 
 ## Targets
 
@@ -39,4 +49,4 @@ Windows PowerShell:
 
 ## Status
 
-This is the initial native implementation scaffold. The four feature modules and dual-ABI build setup are committed, but an NDK build and runtime tests on both game versions are still required before calling it release-ready. See progress.md.
+The initial three-feature AML implementation is on branch feature/aml-pc-ui. Both ABI builds and runtime tests on GTA SA 2.00 and 2.10 remain pending. See progress.md.
