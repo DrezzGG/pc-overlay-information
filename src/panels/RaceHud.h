@@ -4,7 +4,7 @@
 
 namespace RaceHud
 {
-    void Install();
+    void BeginHudFrame();
     bool ShouldStyleText(const GxtChar* text, float x, float y, float screenW, float screenH);
     void DrawBackdrop(float x, float y, float screenW, float screenH);
 }
