@@ -35,8 +35,8 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 - [x] Pass unrelated text through unchanged.
 - [x] Save and restore the CFont state after the styled draw.
 - [x] Check symbol resolution, hook result, and original function pointer.
-- [ ] Build ARM32 with Android NDK.
-- [ ] Build ARM64 with Android NDK.
+- [x] Build ARM32 with Android NDK (CI run #latest passed; artifact uploaded).
+- [x] Build ARM64 with Android NDK (CI run #latest passed; artifact uploaded).
 - [ ] User test on GTA SA 2.00 ARM32: reaches menu without black screen.
 - [ ] User test: information/subtitle text visibly uses PC-like style.
 - [ ] Confirm no visual changes to health/weapon HUD or radar.
@@ -59,4 +59,4 @@ A successful NDK build confirms compilation only. Runtime safety and visual corr
 
 ## Latest update
 
-The user confirmed the 0.1.2 safe bootstrap opens GTA SA 2.00. Started Phase 1 by enabling only bottom-centre Information Text styling. Selector, Race HUD, health/weapon HUD, and radar remain inactive/untouched.
+The user confirmed the 0.1.2 safe bootstrap opens GTA SA 2.00. Started Phase 1 by enabling only bottom-centre Information Text styling. ARM32 and ARM64 NDK CI jobs passed in [run 52966086696](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966086696), and both artifacts were uploaded. Selector and Race HUD remain inactive; health/weapon HUD and radar remain untouched. Runtime test of v0.1.3 is pending.
