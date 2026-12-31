@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    name: Build \${{ matrix.abi }} / selector-\${{ matrix.selector }}
+    name: Build ${{ matrix.abi }} / selector-${{ matrix.selector }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -41,13 +41,13 @@ jobs:
             NDK_PROJECT_PATH=. \
             APP_BUILD_SCRIPT=./Android.mk \
             NDK_APPLICATION_MK=./Application.mk \
-            APP_ABI=\${{ matrix.abi }} \
-            PC_OVERLAY_ENABLE_SELECTOR=\${{ matrix.selector }} \
+            APP_ABI=${{ matrix.abi }} \
+            PC_OVERLAY_ENABLE_SELECTOR=${{ matrix.selector }} \
             NDK_DEBUG=0
 
       - name: Upload shared library
         uses: actions/upload-artifact@v4
         with:
-          name: PCOverlayInformation-\${{ matrix.abi }}-selector-\${{ matrix.selector }}
-          path: libs/\${{ matrix.abi }}/*.so
+          name: PCOverlayInformation-${{ matrix.abi }}-selector-${{ matrix.selector }}
+          path: libs/${{ matrix.abi }}/*.so
           if-no-files-found: error
