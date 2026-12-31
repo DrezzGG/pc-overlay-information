@@ -10,11 +10,15 @@ else
     LOCAL_MODULE := PCOverlayInformation64
 endif
 
-# Phase 1 only: the isolated information-text hook.
 LOCAL_SRC_FILES := \
     src/main.cpp \
     src/panels/InfoText.cpp \
     external/aml/mod/logger.cpp
+
+ifeq ($(PC_OVERLAY_ENABLE_SELECTOR),1)
+    LOCAL_SRC_FILES += src/panels/SelectorMenu.cpp
+    LOCAL_CXXFLAGS += -DPC_OVERLAY_ENABLE_SELECTOR=1
+endif
 
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/external/aml
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/external/aml-psdk
