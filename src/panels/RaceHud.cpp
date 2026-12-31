@@ -36,7 +36,7 @@ namespace
             {
                 slashSeen = true;
             }
-            else if(c == ' ' || c == '\\t')
+            else if(c == ' ' || c == '\t')
             {
                 continue;
             }
@@ -73,7 +73,7 @@ namespace
             {
                 colonSeen = true;
             }
-            else if(c == ' ' || c == '\\t')
+            else if(c == ' ' || c == '\t')
             {
                 continue;
             }
@@ -93,7 +93,7 @@ namespace
         if(!text || !word) return false;
 
         int i = 0;
-        for(; word[i] != '\\0'; ++i)
+        for(; word[i] != '\0'; ++i)
         {
             unsigned short c = text[i].s;
             if(c == 0) return false;
