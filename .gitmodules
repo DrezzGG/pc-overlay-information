@@ -1,0 +1,6 @@
+[submodule "external/aml"]
+	path = external/aml
+	url = https://github.com/AndroidModLoader/AndroidModLoader.git
+[submodule "external/aml-psdk"]
+	path = external/aml-psdk
+	url = https://github.com/AndroidModLoader/aml-psdk.git

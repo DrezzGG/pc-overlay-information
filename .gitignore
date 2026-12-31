@@ -1,0 +1,11 @@
+obj/
+libs/
+*.so
+*.o
+*.a
+ndkpath.txt
+local.properties
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
