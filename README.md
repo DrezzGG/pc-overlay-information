@@ -26,17 +26,19 @@ No external texture pack, custom font, or replacement UI image is required. The 
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-## Current build: 0.1.3 — Information Text Phase 1
+## Selector preview builds
 
-The 0.1.2 safe bootstrap was confirmed by the user to reach the game menu. Version 0.1.3 now enables **only** the information-text feature. Its ARM32 and ARM64 builds passed in [GitHub Actions run 52966086696](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966086696); downloadable artifacts are attached to that run.
+The standard build uses \`PC_OVERLAY_ENABLE_SELECTOR=0\` and activates Information Text only.
 
-The text hook:
-- Changes styling only for text drawn in the bottom-centre information/subtitle region.
-- Passes all other text to the game's original CFont function unchanged.
-- Saves and restores the native font state.
-- Checks the game library, symbol, hook result, and original function pointer before considering the hook installed.
+An additional compile-time preview uses \`PC_OVERLAY_ENABLE_SELECTOR=1\`. It styles the left-side text only while the native shopping system reports \`ClothesPrices\`; other shop screens and ordinary menus are passed through unchanged.
 
-Selector and Race HUD remain disabled while Phase 1 is tested. Do not install an artifact from an earlier workflow run.
+CI publishes four artifacts:
+- \`selector-0\`: Information Text only; use this as the safe Phase 1 baseline.
+- \`selector-1\`: Information Text + clothing selector preview; only use after confirming the baseline is stable.
+
+## Race HUD
+
+Race HUD remains disabled. The current coordinate-only classifier is too broad to enable safely; it must be replaced with a race-context-specific detector before it is compiled into an installable test build.
 
 ## Build
 
@@ -49,7 +51,7 @@ Linux/macOS:
 
 Windows PowerShell:
 
-    $env:ANDROID_NDK_HOME = "C:\path\to\android-ndk"
-    .\build.ps1
+    $env:ANDROID_NDK_HOME = "C:\\path\\to\\android-ndk"
+    .\\build.ps1
 
 See progress.md for the current test matrix.
