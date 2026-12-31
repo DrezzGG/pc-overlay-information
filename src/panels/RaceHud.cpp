@@ -86,6 +86,31 @@ namespace
                secondDigits == 2;
     }
 
+    bool IsWord(const GxtChar* text, const char* word)
+    {
+        if(!text || !word) return false;
+
+        int i = 0;
+        for(; word[i] != '\0'; ++i)
+        {
+            unsigned short c = text[i].s;
+            if(c == 0) return false;
+
+            if(c >= 'a' && c <= 'z')
+                c = static_cast<unsigned short>(c - 'a' + 'A');
+
+            if(c != static_cast<unsigned char>(word[i]))
+                return false;
+        }
+
+        return text[i].s == 0;
+    }
+
+    bool IsRaceLabel(const GxtChar* text)
+    {
+        return IsWord(text, "POSITION") || IsWord(text, "TIME");
+    }
+
     void DrawRect(float left, float top, float right, float bottom, const CRGBA& color)
     {
         CSprite2d::DrawRect(CRect(left, top, right, bottom), color);
@@ -107,31 +132,44 @@ bool RaceHud::ShouldStyleText(
     if(!text || screenW <= 0.0f || screenH <= 0.0f)
         return false;
 
-    // Strict bounds: never touch top-right health/weapon HUD or the left-side radar.
-    if(x < screenW * 0.68f || x > screenW * 0.985f ||
-       y < screenH * 0.67f || y > screenH * 0.96f)
+    // The race panel is top-centre (not lower-right). Keep the area narrow
+    // so the health/weapon HUD at top-right and the radar at top-left are
+    // never considered by the race text classifier.
+    if(x < screenW * 0.40f || x > screenW * 0.66f ||
+       y < screenH * 0.035f || y > screenH * 0.19f)
         return false;
 
-    return IsRacePosition(text) || IsRaceTimer(text);
+    return IsRacePosition(text) ||
+           IsRaceTimer(text) ||
+           IsRaceLabel(text);
 }
 
-void RaceHud::DrawBackdrop(float x, float y, float screenW, float screenH)
+void RaceHud::DrawBackdrop(float, float, float screenW, float screenH)
 {
     if(g_backdropDrawn || screenW <= 0.0f || screenH <= 0.0f)
         return;
 
     g_backdropDrawn = true;
 
-    const float sx = screenW / 640.0f;
-    const float sy = screenH / 448.0f;
+    // Fixed top-centre panel matching the game's two-row race HUD.
+    const float left = screenW * 0.428f;
+    const float right = screenW * 0.610f;
+    const float top = screenH * 0.050f;
+    const float middle = screenH * 0.105f;
+    const float bottom = screenH * 0.158f;
+    const float border = screenW * (2.0f / 1536.0f);
 
     DrawRect(
-        x - 63.0f * sx, y - 9.0f * sy,
-        x + 15.0f * sx, y + 31.0f * sy,
-        CRGBA(145, 165, 190, 255));
+        left, top, right, bottom,
+        CRGBA(135, 148, 165, 255));
 
     DrawRect(
-        x - 60.0f * sx, y - 6.0f * sy,
-        x + 12.0f * sx, y + 28.0f * sy,
-        CRGBA(7, 10, 17, 235));
+        left + border, top + border,
+        right - border, bottom - border,
+        CRGBA(5, 8, 14, 232));
+
+    DrawRect(
+        left + border, middle - border,
+        right - border, middle + border,
+        CRGBA(58, 66, 78, 220));
 }
