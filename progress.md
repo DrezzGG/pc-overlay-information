@@ -1,5 +1,8 @@
 # Progress
 
+## Current release
+**0.1.6 — Unified AML plugin**
+
 ## Target
 One native AML plugin for GTA San Andreas Android:
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
@@ -26,9 +29,9 @@ These excluded elements must not be hooked, drawn over, repositioned, or modifie
 ## Startup safety
 - [x] AML registration and logger load.
 - [x] Safe bootstrap without UI hooks was confirmed by user to reach the main menu on GTA SA 2.00 ARM32.
-- [x] Defer CFont hook installation until first PSDK drawHudEvent.before callback.
+- [x] Defer CFont hook installation until first PSDK drawHudEvent.before callback (introduced in 0.1.5).
 - [x] Reset Race HUD per-frame backdrop state from the same callback rather than registering a separate startup event callback.
-- [ ] Confirm v0.1.5 no longer force-closes on GTA SA 2.00 ARM32.
+- [ ] Confirm 0.1.6 no longer force-closes on GTA SA 2.00 ARM32.
 - [ ] Confirm information text styling is visible in-game.
 
 ## Feature implementation
@@ -61,7 +64,7 @@ These excluded elements must not be hooked, drawn over, repositioned, or modifie
 - [ ] Verify both ABI artifacts contain all three features.
 
 ## Diagnosis note
-The user's force-close report did not include a logcat or tombstone. Installing the global CFont::PrintString hook immediately inside ON_MOD_LOAD was the strongest suspect, so v0.1.5 defers it until the first HUD frame. This is a targeted mitigation, not a confirmed root-cause diagnosis. If force close continues, collect the AML log and Android crash tombstone and isolate the exact failing callback.
+The user's force-close report did not include a logcat or tombstone. Installing the global CFont::PrintString hook immediately inside ON_MOD_LOAD was the strongest suspect, so 0.1.5 deferred it until the first HUD frame. This is a targeted mitigation, not a confirmed root-cause diagnosis. If force close continues, collect the AML log and Android crash tombstone and isolate the exact failing callback.
 
 ## Validation notes
-A successful NDK build confirms compilation only, not in-game startup safety or visual correctness. Runtime checks must be performed in the actual game. Test GTA SA 2.00 ARM32 first, then GTA SA 2.10 ARM64. All three included features ship together in the same plugin; do not reintroduce separate install variants.
+A successful NDK build confirms compilation only, not in-game startup safety or visual correctness. Runtime checks must be performed in the actual game. Test GTA SA 2.00 ARM32 first, then GTA SA 2.10 ARM64. All three included features ship together in the same 0.1.6 plugin; do not reintroduce separate install variants.

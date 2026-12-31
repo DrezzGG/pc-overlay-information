@@ -16,13 +16,13 @@ namespace
     bool g_infoTextInstallAttempted = false;
 }
 
-MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.5, DrezzGG)
+MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.6, DrezzGG)
 NEEDGAME(com.rockstargames.gtasa)
 
 ON_MOD_LOAD()
 {
     logger->SetTag("PCOverlayInformation");
-    logger->Info("PC Overlay Information 0.1.5 loading.");
+    logger->Info("PC Overlay Information 0.1.6 loading.");
 
     // Register one stable PSDK callback. The global CFont hook is installed
     // only after the game reaches its first actual HUD frame.
