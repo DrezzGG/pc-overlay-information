@@ -15,9 +15,12 @@ LOCAL_SRC_FILES := \
     src/panels/InfoText.cpp \
     external/aml/mod/logger.cpp
 
-ifeq ($(PC_OVERLAY_ENABLE_SELECTOR),1)
+ifeq ($(PC_OVERLAY_VARIANT),selector)
     LOCAL_SRC_FILES += src/panels/SelectorMenu.cpp
     LOCAL_CXXFLAGS += -DPC_OVERLAY_ENABLE_SELECTOR=1
+else ifeq ($(PC_OVERLAY_VARIANT),race)
+    LOCAL_SRC_FILES += src/panels/RaceHud.cpp
+    LOCAL_CXXFLAGS += -DPC_OVERLAY_ENABLE_RACE=1
 endif
 
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/external/aml
