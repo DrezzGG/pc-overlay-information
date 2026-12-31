@@ -10,16 +10,13 @@ else
     LOCAL_MODULE := PCOverlayInformation64
 endif
 
+# Safe bootstrap only. UI hook translation units are intentionally excluded
+# until each hook is validated independently in the target game.
 LOCAL_SRC_FILES := \
     src/main.cpp \
-    src/panels/InfoText.cpp \
-    src/panels/SelectorMenu.cpp \
-    src/panels/RaceHud.cpp \
     external/aml/mod/logger.cpp
 
 LOCAL_C_INCLUDES += $(LOCAL_PATH)/external/aml
-LOCAL_C_INCLUDES += $(LOCAL_PATH)/external/aml-psdk
-
 LOCAL_CXXFLAGS += -O2 -DNDEBUG -std=c++17
 LOCAL_LDLIBS += -llog
 
