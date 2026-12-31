@@ -3,18 +3,27 @@
 
 #include "panels/InfoText.h"
 
-MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.3, DrezzGG)
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
+#include "panels/RaceHud.h"
+#endif
+
+MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.4, DrezzGG)
 NEEDGAME(com.rockstargames.gtasa)
 
 ON_MOD_LOAD()
 {
     logger->SetTag("PCOverlayInformation");
-    logger->Info("PC Overlay Information 0.1.3 loading.");
+    logger->Info("PC Overlay Information 0.1.4 loading.");
 
-    // Phase 1 only: bottom-centre information/subtitle text.
-    // Selector and race HUD remain disabled until this phase is confirmed stable.
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
+    RaceHud::Install();
+    logger->Info("Race HUD preview: strict numeric position/time text classifier enabled.");
+#endif
+
+    // Base information-text feature is always enabled.
+    // Selector and Race HUD are compiled only in their isolated preview variant.
     // Health/weapon HUD and radar are never hooked or modified.
     InfoText::Install();
 
-    logger->Info("PC Overlay Information phase 1 initialized.");
+    logger->Info("PC Overlay Information 0.1.4 initialized.");
 }
