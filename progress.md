@@ -35,28 +35,32 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 - [x] Pass unrelated text through unchanged.
 - [x] Save and restore the CFont state after the styled draw.
 - [x] Check symbol resolution, hook result, and original function pointer.
-- [x] Build ARM32 with Android NDK (CI run #latest passed; artifact uploaded).
-- [x] Build ARM64 with Android NDK (CI run #latest passed; artifact uploaded).
+- [x] Build ARM32 and ARM64 with NDK (CI run 52966086696 passed).
 - [ ] User test on GTA SA 2.00 ARM32: reaches menu without black screen.
 - [ ] User test: information/subtitle text visibly uses PC-like style.
 - [ ] Confirm no visual changes to health/weapon HUD or radar.
 
-## Phase 2 — Selector Menu
+## Phase 2 — Selector Menu (optional preview)
 
-- [ ] Enable only after Phase 1 passes in-game.
-- [ ] Identify selector draw context without broad global menu hooks.
-- [ ] Preserve native menu navigation and selection behavior.
+- [x] Add clothes-only context guard using native CShopping price section.
+- [x] Restrict styling to left-side selector text bounds.
+- [x] Make selector opt-in at compile time; default build keeps it off.
+- [ ] Build ARM32 selector preview.
+- [ ] Build ARM64 selector preview.
+- [ ] User test selector preview after Phase 1 baseline is confirmed stable.
+- [ ] Confirm navigation/highlight/selected item remain native.
 
 ## Phase 3 — Race HUD
 
-- [ ] Enable only after Phase 2 passes.
-- [ ] Identify native race position/time drawing context.
-- [ ] Preserve original race values and only restyle the lower-right panel.
+- [ ] Find a race-specific native drawing/state context.
+- [ ] Replace the old coordinate-only lower-right classifier.
+- [ ] Preserve original position and timer values.
+- [ ] Enable only after Phase 2 selector behavior is confirmed.
 
 ## Validation notes
 
-A successful NDK build confirms compilation only. Runtime safety and visual correctness must be confirmed in the actual game. Each phase is enabled separately to isolate any regression.
+A successful NDK build confirms compilation only. Runtime safety and visual correctness must be confirmed in the actual game. Each phase is enabled separately to isolate regressions.
 
 ## Latest update
 
-The user confirmed the 0.1.2 safe bootstrap opens GTA SA 2.00. Started Phase 1 by enabling only bottom-centre Information Text styling. ARM32 and ARM64 NDK CI jobs passed in [run 52966086696](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966086696), and both artifacts were uploaded. Selector and Race HUD remain inactive; health/weapon HUD and radar remain untouched. Runtime test of v0.1.3 is pending.
+Prepared an opt-in clothing selector preview. The default artifact still contains Information Text only; selector preview artifacts use PC_OVERLAY_ENABLE_SELECTOR=1. Race HUD remains disabled because a coordinate-only classifier can accidentally restyle unrelated UI. Health/weapon HUD and radar remain untouched.
