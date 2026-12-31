@@ -10,6 +10,10 @@
 #include "SelectorMenu.h"
 #endif
 
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
+#include "RaceHud.h"
+#endif
+
 namespace
 {
     DECL_HOOKv(PCOverlay_PrintString, float x, float y, GxtChar* text)
@@ -24,14 +28,22 @@ namespace
         const bool isSelectorText = false;
 #endif
 
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
+        const bool isRaceText =
+            RaceHud::ShouldStyleText(text, x, y, screenW, screenH);
+#else
+        const bool isRaceText = false;
+#endif
+
         const bool isInfoText =
             !isSelectorText &&
+            !isRaceText &&
             text != nullptr &&
             screenW > 0.0f && screenH > 0.0f &&
             y >= screenH * 0.62f && y <= screenH * 0.96f &&
             x >= screenW * 0.12f && x <= screenW * 0.88f;
 
-        if(!isInfoText && !isSelectorText)
+        if(!isInfoText && !isSelectorText && !isRaceText)
         {
             PCOverlay_PrintString(x, y, text);
             return;
@@ -39,7 +51,18 @@ namespace
 
         const CFontDetails previous = CFont::Details;
 
-        if(isSelectorText)
+        if(isRaceText)
+        {
+            RaceHud::DrawBackdrop(x, y, screenW, screenH);
+            CFont::PCSetFontStyle(FONT_GOTHIC);
+            CFont::SetOrientation(ALIGN_CENTER);
+            CFont::SetProportional(true);
+            CFont::SetScale(0.40f * screenW / 640.0f, 0.74f * screenH / 448.0f);
+            CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+            CFont::SetDropShadowPosition(1);
+            CFont::SetEdge(2);
+        }
+        else if(isSelectorText)
         {
             CFont::PCSetFontStyle(FONT_MENU);
             CFont::SetOrientation(ALIGN_LEFT);
@@ -87,9 +110,11 @@ void InfoText::Install()
         return;
     }
 
-#if defined(PC_OVERLAY_ENABLE_SELECTOR) && PC_OVERLAY_ENABLE_SELECTOR
-    logger->Info("InfoText: information text + clothes selector preview hook installed.");
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
+    logger->Info("InfoText: Information Text + race HUD pattern preview installed.");
+#elif defined(PC_OVERLAY_ENABLE_SELECTOR) && PC_OVERLAY_ENABLE_SELECTOR
+    logger->Info("InfoText: Information Text + clothes selector preview installed.");
 #else
-    logger->Info("InfoText: bottom-centre information text hook installed; selector disabled.");
+    logger->Info("InfoText: bottom-centre information text hook installed.");
 #endif
 }
