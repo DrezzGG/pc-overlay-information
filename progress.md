@@ -1,7 +1,7 @@
 # Progress
 
 ## Current release
-**0.1.6 — Unified AML plugin**
+**0.1.7 — Unified AML plugin**
 
 ## Target
 One native AML plugin for GTA San Andreas Android:
@@ -12,7 +12,7 @@ All included features are compiled into one shared library per ABI. There are no
 
 ## Included feature scope
 1. Information text — PC-like presentation for native bottom-centre information/subtitle text.
-2. Selector menu — PC-like presentation for the existing clothing selector/list.
+2. Selector menus — PC-like presentation for in-world shopping and activity selectors.
 3. Race HUD — PC-like lower-right race position and timer panel.
 
 ## Explicit exclusions
@@ -26,26 +26,30 @@ These excluded elements must not be hooked, drawn over, repositioned, or modifie
 - No external texture pack, custom font, or replacement UI image.
 - Use GTA SA built-in font and native rendering.
 
-## Startup safety
-- [x] AML registration and logger load.
-- [x] Safe bootstrap without UI hooks was confirmed by user to reach the main menu on GTA SA 2.00 ARM32.
-- [x] Defer CFont hook installation until first PSDK drawHudEvent.before callback (introduced in 0.1.5).
-- [x] Reset Race HUD per-frame backdrop state from the same callback rather than registering a separate startup event callback.
-- [ ] Confirm 0.1.6 no longer force-closes on GTA SA 2.00 ARM32.
-- [ ] Confirm information text styling is visible in-game.
+## Bug fix 0.1.7
+### Android swipe-down / app pause crash mitigation
+- [x] Add RenderWare shutdown and reinitialization listeners.
+- [x] Suspend custom CFont styling while RenderWare is shut down.
+- [x] Suspend custom styling during native game pause; resume it on user resume.
+- [x] Keep original CFont::PrintString calls flowing while styling is suspended.
+- [x] Add AML ON_GAME_CRASH logging for crashing library, signal, and code.
+- [ ] Runtime test: pull Android notification shade down and return to GTA SA without force close.
+- [ ] If force close remains, inspect AML crash log and Android logcat/tombstone; root cause is not confirmed without device evidence.
 
-## Feature implementation
+### Shop / gym / world selector coverage
+- [x] Expand shopping context from ClothesPrices-only to all valid native shopping price sections.
+- [x] Add active CMenuSystem context for world menus such as gym selectors.
+- [x] Widen selector text bounds to cover in-world menu panel layouts.
+- [ ] Runtime test in clothing shop, barber, tattoo, car mod, food shop, and gym.
+- [ ] Confirm non-menu gameplay text and excluded HUD/radar remain unchanged.
+
+## Other features
 ### Information text
 - [x] Native CFont print hook.
 - [x] Limit styling to bottom-centre information/subtitle coordinates.
 - [x] Pass unrelated text through unchanged.
 - [x] Save and restore CFont state for styled draws.
 - [ ] Runtime visual validation.
-
-### Selector menu
-- [x] Restrict styling to the clothing selector context using native ClothesPrices state.
-- [x] Restrict styling to left-side clothing list bounds; exclude the instruction box above it.
-- [ ] Runtime validation of layout, navigation, highlight, and selected item behavior.
 
 ### Race HUD
 - [x] Detect position text in the form n/n.
@@ -56,15 +60,11 @@ These excluded elements must not be hooked, drawn over, repositioned, or modifie
 - [ ] Validate panel dimensions and placement against the supplied reference.
 
 ## Unified build
-- [x] Remove the baseline/selector/race build variant split.
-- [x] Compile Information Text, Selector Menu, and Race HUD into one module.
+- [x] Compile all included features into one module.
 - [x] Use the same module name, PCOverlayInformation, for both ABIs.
-- [x] CI matrix now builds only two outputs: one ARM32 plugin and one ARM64 plugin.
-- [ ] CI verification after unified build change.
-- [ ] Verify both ABI artifacts contain all three features.
-
-## Diagnosis note
-The user's force-close report did not include a logcat or tombstone. Installing the global CFont::PrintString hook immediately inside ON_MOD_LOAD was the strongest suspect, so 0.1.5 deferred it until the first HUD frame. This is a targeted mitigation, not a confirmed root-cause diagnosis. If force close continues, collect the AML log and Android crash tombstone and isolate the exact failing callback.
+- [x] CI matrix builds only two outputs: one ARM32 plugin and one ARM64 plugin.
+- [ ] CI verification after 0.1.7 changes.
+- [ ] Verify both ABI artifacts contain all included features.
 
 ## Validation notes
-A successful NDK build confirms compilation only, not in-game startup safety or visual correctness. Runtime checks must be performed in the actual game. Test GTA SA 2.00 ARM32 first, then GTA SA 2.10 ARM64. All three included features ship together in the same 0.1.6 plugin; do not reintroduce separate install variants.
+A successful NDK build confirms compilation only, not in-game startup safety or visual correctness. Runtime checks must be performed in the actual game. All included features ship together in the same plugin.

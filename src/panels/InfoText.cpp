@@ -16,8 +16,18 @@
 
 namespace
 {
+    bool g_renderWareAvailable = true;
+
     DECL_HOOKv(PCOverlay_PrintString, float x, float y, GxtChar* text)
     {
+        // When Android/game rendering is suspended, preserve the original
+        // game call and avoid touching CFont state or drawing custom panels.
+        if(!g_renderWareAvailable)
+        {
+            PCOverlay_PrintString(x, y, text);
+            return;
+        }
+
         const float screenW = static_cast<float>(RsGlobal.maximumWidth);
         const float screenH = static_cast<float>(RsGlobal.maximumHeight);
 
@@ -91,6 +101,11 @@ namespace
     }
 }
 
+void InfoText::SetRenderWareAvailable(bool available)
+{
+    g_renderWareAvailable = available;
+}
+
 void InfoText::Install()
 {
     const uintptr_t gameBase = aml->GetLib("libGTASA.so");
@@ -113,11 +128,5 @@ void InfoText::Install()
         return;
     }
 
-#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
-    logger->Info("InfoText: Information Text + race HUD pattern preview installed.");
-#elif defined(PC_OVERLAY_ENABLE_SELECTOR) && PC_OVERLAY_ENABLE_SELECTOR
-    logger->Info("InfoText: Information Text + clothes selector preview installed.");
-#else
-    logger->Info("InfoText: bottom-centre information text hook installed.");
-#endif
+    logger->Info("InfoText: unified PC-style CFont hook installed.");
 }
