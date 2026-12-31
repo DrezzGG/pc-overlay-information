@@ -15,13 +15,13 @@ namespace
     bool g_infoTextInstallAttempted = false;
 }
 
-MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.8, DrezzGG)
+MYMOD(net.drezz.pc_overlay_information, PC Overlay Information, 0.1.9, DrezzGG)
 NEEDGAME(com.rockstargames.gtasa)
 
 ON_MOD_LOAD()
 {
     logger->SetTag("PCOverlayInformation");
-    logger->Info("PC Overlay Information 0.1.8 loading.");
+    logger->Info("PC Overlay Information 0.1.9 loading.");
 
     // Suspend styling while the RenderWare device is being shut down or
     // the game timer enters pause. The original CFont function still runs.
