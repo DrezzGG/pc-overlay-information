@@ -1,6 +1,5 @@
 #include "RaceHud.h"
 
-#include <aml-psdk/game_sa/Events.h>
 #include <aml-psdk/game_sa/engine/Sprite2d.h>
 #include <aml-psdk/gta_base/Rect.h>
 
@@ -93,12 +92,9 @@ namespace
     }
 }
 
-void RaceHud::Install()
+void RaceHud::BeginHudFrame()
 {
-    Events::drawHudEvent.before += []()
-    {
-        g_backdropDrawn = false;
-    };
+    g_backdropDrawn = false;
 }
 
 bool RaceHud::ShouldStyleText(
