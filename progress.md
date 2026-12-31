@@ -30,8 +30,8 @@ The initially-added HealthHud module has been removed from source and build conf
 - [x] PSDK BYBIT profiles used for version-dependent game data/functions.
 - [x] Built-in fonts and RenderWare drawing only; no extra textures.
 - [x] Build configuration no longer compiles or registers a health HUD module.
-- [ ] Build ARM32 with Android NDK.
-- [ ] Build ARM64 with Android NDK.
+- [x] Build ARM32 with Android NDK (GitHub Actions run #2 passed; .so artifact uploaded).
+- [x] Build ARM64 with Android NDK (GitHub Actions run #2 passed; .so artifact uploaded).
 - [ ] Runtime test on GTA SA 2.00 ARM32.
 - [ ] Runtime test on GTA SA 2.10 ARM64.
 - [ ] Verify selector classification and text styling on multiple aspect ratios.
@@ -45,4 +45,4 @@ No implementation should read, draw over, reposition, or otherwise modify the ex
 
 ## Latest update
 
-Removed the mistakenly-added HealthHud source module and its build/startup references. Corrected README and progress scope to three requested UI groups only.
+Removed the mistakenly-added HealthHud source module and its build/startup references. Corrected README and progress scope to three requested UI groups only. Added a dual-ABI Android NDK CI workflow; both ABI build jobs passed in [GitHub Actions run #2](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52963982058). Runtime checks in GTA SA remain pending.
