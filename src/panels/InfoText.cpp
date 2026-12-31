@@ -69,7 +69,9 @@ namespace
             CFont::SetOrientation(ALIGN_CENTER);
             CFont::SetProportional(true);
             CFont::SetScale(0.40f * screenW / 640.0f, 0.74f * screenH / 448.0f);
-            CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+            // Write the saved CFont detail directly. The PSDK SetDropColor binding
+            // passes CRGBA through an ABI path that crashes on this ARM32 target.
+            CFont::Details.DropColor = CRGBA(0, 0, 0, 255);
             CFont::SetDropShadowPosition(1);
             CFont::SetEdge(2);
         }
@@ -81,7 +83,9 @@ namespace
             CFont::SetOrientation(ALIGN_LEFT);
             CFont::SetProportional(true);
             CFont::SetScale(0.31f * screenW / 640.0f, 0.59f * screenH / 448.0f);
-            CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+            // Write the saved CFont detail directly. The PSDK SetDropColor binding
+            // passes CRGBA through an ABI path that crashes on this ARM32 target.
+            CFont::Details.DropColor = CRGBA(0, 0, 0, 255);
             CFont::SetDropShadowPosition(1);
             CFont::SetEdge(1);
         }
@@ -91,7 +95,9 @@ namespace
             CFont::SetOrientation(ALIGN_CENTER);
             CFont::SetProportional(true);
             CFont::SetScale(0.40f * screenW / 640.0f, 0.72f * screenH / 448.0f);
-            CFont::SetDropColor(CRGBA(0, 0, 0, 255));
+            // Write the saved CFont detail directly. The PSDK SetDropColor binding
+            // passes CRGBA through an ABI path that crashes on this ARM32 target.
+            CFont::Details.DropColor = CRGBA(0, 0, 0, 255);
             CFont::SetDropShadowPosition(1);
             CFont::SetEdge(2);
         }
