@@ -45,8 +45,8 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 - [x] Add clothes-only context guard using native CShopping price section.
 - [x] Restrict styling to left-side selector text bounds.
 - [x] Make selector opt-in at compile time; default build keeps it off.
-- [ ] Build ARM32 selector preview.
-- [ ] Build ARM64 selector preview.
+- [x] Build ARM32 selector preview (CI run 52966748277 passed).
+- [x] Build ARM64 selector preview (CI run 52966748277 passed).
 - [ ] User test selector preview after Phase 1 baseline is confirmed stable.
 - [ ] Confirm navigation/highlight/selected item remain native.
 
@@ -63,4 +63,4 @@ A successful NDK build confirms compilation only. Runtime safety and visual corr
 
 ## Latest update
 
-Prepared an opt-in clothing selector preview. The default artifact still contains Information Text only; selector preview artifacts use PC_OVERLAY_ENABLE_SELECTOR=1. Race HUD remains disabled because a coordinate-only classifier can accidentally restyle unrelated UI. Health/weapon HUD and radar remain untouched.
+Prepared an opt-in clothing selector preview. All four CI variants passed in [run 52966748277](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966748277): ARM32/ARM64 with selector disabled and enabled. The default artifact still contains Information Text only; selector preview artifacts use PC_OVERLAY_ENABLE_SELECTOR=1. Race HUD remains disabled because a coordinate-only classifier can accidentally restyle unrelated UI. Health/weapon HUD and radar remain untouched.
