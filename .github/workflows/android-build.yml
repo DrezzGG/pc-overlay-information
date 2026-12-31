@@ -11,7 +11,7 @@ on:
 
 jobs:
   build:
-    name: Build ${{ matrix.abi }} / ${{ matrix.variant }}
+    name: Build unified plugin / ${{ matrix.abi }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -19,10 +19,6 @@ jobs:
         abi:
           - armeabi-v7a
           - arm64-v8a
-        variant:
-          - baseline
-          - selector
-          - race
 
     steps:
       - name: Checkout with AML submodules
@@ -35,7 +31,7 @@ jobs:
         with:
           ndk-version: r27c
 
-      - name: Build plugin
+      - name: Build unified plugin
         shell: bash
         run: |
           "$ANDROID_NDK_HOME/ndk-build" \
@@ -43,12 +39,11 @@ jobs:
             APP_BUILD_SCRIPT=./Android.mk \
             NDK_APPLICATION_MK=./Application.mk \
             APP_ABI=${{ matrix.abi }} \
-            PC_OVERLAY_VARIANT=${{ matrix.variant }} \
             NDK_DEBUG=0
 
-      - name: Upload shared library
+      - name: Upload unified AML plugin
         uses: actions/upload-artifact@v4
         with:
-          name: PCOverlayInformation-${{ matrix.abi }}-${{ matrix.variant }}
-          path: libs/${{ matrix.abi }}/*.so
+          name: PCOverlayInformation-${{ matrix.abi }}
+          path: libs/${{ matrix.abi }}/libPCOverlayInformation.so
           if-no-files-found: error

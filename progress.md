@@ -1,72 +1,67 @@
 # Progress
 
 ## Target
-AML plugin for GTA San Andreas Android:
+One native AML plugin for GTA San Andreas Android:
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-The plugin restyles existing UI only. It must preserve original gameplay data and behavior. No external texture assets are planned.
+All included features are compiled into one shared library per ABI. There are no separate baseline, selector, or race plugins.
 
-## Exact feature scope
-1. Health information HUD in the requested PC-like style.
-2. Information text in the requested PC-like style.
-3. Selector menu in the requested PC-like style.
-4. Race HUD in the requested PC-like style.
+## Included feature scope
+1. Information text — PC-like presentation for native bottom-centre information/subtitle text.
+2. Selector menu — PC-like presentation for the existing clothing selector/list.
+3. Race HUD — PC-like lower-right race position and timer panel.
 
 ## Explicit exclusions
-- Top-right health/health-bar HUD and weapon HUD elements.
+- Top-right health/health-bar HUD.
+- Top-right weapon icon and weapon HUD.
 - Radar/minimap and radar markers.
 
-No code should hook, draw over, reposition, or otherwise modify these excluded elements.
+These excluded elements must not be hooked, drawn over, repositioned, or modified.
 
-## Phase 0 — Safe Bootstrap 0.1.2
+## Assets
+- No external texture pack, custom font, or replacement UI image.
+- Use GTA SA built-in font and native rendering.
+
+## Startup safety
 - [x] AML registration and logger load.
-- [x] User confirmed GTA SA 2.00 ARM32 reaches the main menu with the no-hook safe bootstrap.
-- [x] Safe bootstrap has no UI hooks or drawing.
+- [x] Safe bootstrap without UI hooks was confirmed by user to reach the main menu on GTA SA 2.00 ARM32.
+- [x] Defer CFont hook installation until first PSDK drawHudEvent.before callback.
+- [x] Reset Race HUD per-frame backdrop state from the same callback rather than registering a separate startup event callback.
+- [ ] Confirm v0.1.5 no longer force-closes on GTA SA 2.00 ARM32.
+- [ ] Confirm information text styling is visible in-game.
 
-## Phase 1 — Information Text
-- [x] Implement native CFont print hook.
+## Feature implementation
+### Information text
+- [x] Native CFont print hook.
 - [x] Limit styling to bottom-centre information/subtitle coordinates.
 - [x] Pass unrelated text through unchanged.
-- [x] Save and restore the CFont state after the styled draw.
-- [x] Check symbol resolution, hook result, and original function pointer.
-- [x] ARM32 and ARM64 compilation previously passed.
-- [ ] Runtime validation in game remains required.
+- [x] Save and restore CFont state for styled draws.
+- [ ] Runtime visual validation.
 
-## Phase 2 — Selector Menu preview
-- [x] Add clothes-only context guard using native CShopping price section ClothesPrices.
-- [x] Restrict styling to the left-side clothing list; exclude the separate instruction box above it.
-- [x] Compile selector separately from baseline.
-- [x] ARM32 and ARM64 compilation previously passed.
-- [ ] User runtime test selector variant.
-- [ ] Confirm clothing selector navigation, highlight, and selected item remain native.
-- [ ] Confirm panel/text geometry matches the supplied selector reference.
+### Selector menu
+- [x] Restrict styling to the clothing selector context using native ClothesPrices state.
+- [x] Restrict styling to left-side clothing list bounds; exclude the instruction box above it.
+- [ ] Runtime validation of layout, navigation, highlight, and selected item behavior.
 
-## Phase 3 — Race HUD preview
-- [x] Detect racer position strings in the form n/n.
-- [x] Detect timer strings in the form m:ss.
+### Race HUD
+- [x] Detect position text in the form n/n.
+- [x] Detect timer text in the form m:ss.
 - [x] Restrict detection to lower-right race-panel bounds.
-- [x] Preserve original position and timer text values.
-- [x] Keep health/weapon HUD and radar outside the detection bounds.
-- [x] ARM32 and ARM64 compilation previously passed.
-- [ ] User runtime test against an actual race.
-- [ ] Confirm panel dimensions and placement match the supplied reference.
+- [x] Preserve original text values and pass unrelated text through.
+- [ ] Runtime validation during an actual race.
+- [ ] Validate panel dimensions and placement against the supplied reference.
 
-## Phase 4 — Startup force-close isolation (v0.1.5)
-- [x] Move the CFont hook installation out of ON_MOD_LOAD.
-- [x] Defer the CFont hook until the first PSDK drawHudEvent.before callback, when the HUD/rendering path is active.
-- [x] Consolidate Race HUD per-frame backdrop reset into the same callback.
-- [x] Avoid registering a second Race HUD drawHudEvent callback during startup.
-- [ ] CI build verification for ARM32 and ARM64 after this patch.
-- [ ] User runtime test: tap GTA SA and confirm it no longer force-closes.
-- [ ] User runtime test: reach gameplay and confirm information text styling is applied.
-- [ ] Test selector and race variants separately after baseline is stable.
+## Unified build
+- [x] Remove the baseline/selector/race build variant split.
+- [x] Compile Information Text, Selector Menu, and Race HUD into one module.
+- [x] Use the same module name, PCOverlayInformation, for both ABIs.
+- [x] CI matrix now builds only two outputs: one ARM32 plugin and one ARM64 plugin.
+- [ ] CI verification after unified build change.
+- [ ] Verify both ABI artifacts contain all three features.
 
-### Diagnosis note
-The most suspicious early-startup operation was installing the global CFont::PrintString hook immediately inside ON_MOD_LOAD. The patch defers that operation until the first HUD frame. This is a targeted mitigation, not a confirmed root-cause diagnosis: no device logcat/tombstone was available. If the app still force-closes, the next step is to collect the AML log and Android crash tombstone and isolate the exact failing callback.
+## Diagnosis note
+The user's force-close report did not include a logcat or tombstone. Installing the global CFont::PrintString hook immediately inside ON_MOD_LOAD was the strongest suspect, so v0.1.5 defers it until the first HUD frame. This is a targeted mitigation, not a confirmed root-cause diagnosis. If force close continues, collect the AML log and Android crash tombstone and isolate the exact failing callback.
 
 ## Validation notes
-A successful NDK build confirms compilation only. It does not confirm startup safety or visual correctness. Runtime safety and visual correctness must be confirmed in the actual game. Test baseline first, then selector and race separately. Do not combine variants before they pass individually.
-
-## Latest update
-v0.1.5 defers CFont hook installation until the first HUD frame. The Race HUD frame state is reset from that same callback, avoiding a separate early event registration. ARM32/ARM64 CI and runtime validation are pending. No code for the excluded upper-right HUD or radar is included.
+A successful NDK build confirms compilation only, not in-game startup safety or visual correctness. Runtime checks must be performed in the actual game. Test GTA SA 2.00 ARM32 first, then GTA SA 2.10 ARM64. All three included features ship together in the same plugin; do not reintroduce separate install variants.
