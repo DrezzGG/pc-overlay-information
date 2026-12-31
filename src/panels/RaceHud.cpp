@@ -6,6 +6,8 @@
 namespace
 {
     bool g_backdropDrawn = false;
+    bool g_raceHudSeenThisFrame = false;
+    bool g_raceHudSeenPreviousFrame = false;
 
     bool IsDigit(unsigned short c)
     {
@@ -34,7 +36,7 @@ namespace
             {
                 slashSeen = true;
             }
-            else if(c == ' ' || c == '\t')
+            else if(c == ' ' || c == '\\t')
             {
                 continue;
             }
@@ -71,7 +73,7 @@ namespace
             {
                 colonSeen = true;
             }
-            else if(c == ' ' || c == '\t')
+            else if(c == ' ' || c == '\\t')
             {
                 continue;
             }
@@ -91,7 +93,7 @@ namespace
         if(!text || !word) return false;
 
         int i = 0;
-        for(; word[i] != '\0'; ++i)
+        for(; word[i] != '\\0'; ++i)
         {
             unsigned short c = text[i].s;
             if(c == 0) return false;
@@ -111,6 +113,13 @@ namespace
         return IsWord(text, "POSITION") || IsWord(text, "TIME");
     }
 
+    bool IsInsideRacePanel(float x, float y, float screenW, float screenH)
+    {
+        // Include both the left label anchor and right-aligned value anchor.
+        return x >= screenW * 0.40f && x <= screenW * 0.66f &&
+               y >= screenH * 0.035f && y <= screenH * 0.19f;
+    }
+
     void DrawRect(float left, float top, float right, float bottom, const CRGBA& color)
     {
         CSprite2d::DrawRect(CRect(left, top, right, bottom), color);
@@ -120,6 +129,12 @@ namespace
 void RaceHud::BeginHudFrame()
 {
     g_backdropDrawn = false;
+
+    // Some HUD strings are submitted as separate CFont calls, and the
+    // numeric value can be submitted before its label. Retain the race-panel
+    // context for one frame so every row uses the same typeface.
+    g_raceHudSeenPreviousFrame = g_raceHudSeenThisFrame;
+    g_raceHudSeenThisFrame = false;
 }
 
 bool RaceHud::ShouldStyleText(
@@ -132,16 +147,23 @@ bool RaceHud::ShouldStyleText(
     if(!text || screenW <= 0.0f || screenH <= 0.0f)
         return false;
 
-    // The race panel is top-centre (not lower-right). Keep the area narrow
-    // so the health/weapon HUD at top-right and the radar at top-left are
-    // never considered by the race text classifier.
-    if(x < screenW * 0.40f || x > screenW * 0.66f ||
-       y < screenH * 0.035f || y > screenH * 0.19f)
+    if(!IsInsideRacePanel(x, y, screenW, screenH))
         return false;
 
-    return IsRacePosition(text) ||
-           IsRaceTimer(text) ||
-           IsRaceLabel(text);
+    const bool recognizedRaceText =
+        IsRacePosition(text) ||
+        IsRaceTimer(text) ||
+        IsRaceLabel(text);
+
+    if(recognizedRaceText)
+        g_raceHudSeenThisFrame = true;
+
+    // Once a race label/value identifies the top-centre race panel, style
+    // all text calls inside its narrow bounds. This catches separately
+    // emitted right-aligned values without changing unrelated game text.
+    return recognizedRaceText ||
+           g_raceHudSeenThisFrame ||
+           g_raceHudSeenPreviousFrame;
 }
 
 void RaceHud::DrawBackdrop(float, float, float screenW, float screenH)
@@ -151,9 +173,9 @@ void RaceHud::DrawBackdrop(float, float, float screenW, float screenH)
 
     g_backdropDrawn = true;
 
-    // Fixed top-centre panel matching the game's two-row race HUD.
+    // Match the two-row race panel from the supplied 1536x728 screenshot.
     const float left = screenW * 0.428f;
-    const float right = screenW * 0.610f;
+    const float right = screenW * 0.624f;
     const float top = screenH * 0.050f;
     const float middle = screenH * 0.105f;
     const float bottom = screenH * 0.158f;
