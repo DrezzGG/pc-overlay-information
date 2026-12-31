@@ -56,8 +56,8 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 - [x] Detect timer strings in the form m:ss.
 - [x] Restrict detection to lower-right race panel bounds.
 - [x] Preserve original position and timer text values.
-- [ ] Build ARM32 race variant.
-- [ ] Build ARM64 race variant.
+- [x] Build ARM32 race variant (CI run 52967464529 passed).
+- [x] Build ARM64 race variant (CI run 52967464529 passed).
 - [ ] Confirm detection against the in-game race screenshot.
 - [ ] Confirm unrelated lower-right information is not restyled.
 
@@ -67,4 +67,4 @@ A successful NDK build confirms compilation only. Runtime safety and visual corr
 
 ## Latest update
 
-Prepared an isolated Race HUD preview. It styles only n/n position strings or m:ss timers inside the lower-right race-panel region. The build matrix now produces baseline, selector, and race variants for ARM32 and ARM64. Health/weapon HUD and radar remain untouched.
+Prepared an isolated Race HUD preview. It styles only n/n position strings or m:ss timers inside the lower-right race-panel region. All six CI jobs passed in [run 52967464529](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52967464529): baseline, selector, and race variants for ARM32 and ARM64. Health/weapon HUD and radar remain untouched. Runtime visual matching is still pending.
