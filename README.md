@@ -28,13 +28,13 @@ No external texture pack, custom font, or replacement UI image is required. The 
 
 ## Selector preview builds
 
-The standard build uses \`PC_OVERLAY_ENABLE_SELECTOR=0\` and activates Information Text only.
+The standard build uses `PC_OVERLAY_ENABLE_SELECTOR=0` and activates Information Text only.
 
-An additional compile-time preview uses \`PC_OVERLAY_ENABLE_SELECTOR=1\`. It styles the left-side text only while the native shopping system reports \`ClothesPrices\`; other shop screens and ordinary menus are passed through unchanged.
+An additional compile-time preview uses `PC_OVERLAY_ENABLE_SELECTOR=1`. It styles the left-side text only while the native shopping system reports `ClothesPrices`; other shop screens and ordinary menus are passed through unchanged.
 
 CI publishes four artifacts:
-- \`selector-0\`: Information Text only; use this as the safe Phase 1 baseline.
-- \`selector-1\`: Information Text + clothing selector preview; only use after confirming the baseline is stable.
+- `selector-0`: Information Text only; use this as the safe Phase 1 baseline.
+- `selector-1`: Information Text + clothing selector preview; only use after confirming the baseline is stable.
 
 ## Race HUD
 
