@@ -43,7 +43,7 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 ## Phase 2 — Selector Menu preview
 
 - [x] Add clothes-only context guard using native CShopping price section ClothesPrices.
-- [x] Restrict styling to left-side selector text bounds.
+- [x] Restrict styling to the left-side clothing list; exclude the separate instruction box above it.
 - [x] Compile selector separately from baseline.
 - [x] ARM32 and ARM64 selector builds passed (CI run 52966981272).
 - [ ] User runtime test selector variant after baseline is confirmed stable.
@@ -82,4 +82,4 @@ A successful NDK build confirms compilation only. Runtime safety and visual corr
 
 ## Latest update
 
-Rechecked the source and latest CI matrix. All six baseline/selector/race builds passed for ARM32 and ARM64 in run 52967664964. No new runtime result has been reported for the v0.1.3 Information Text baseline yet, so the selector and race previews remain isolated and are not being combined or promoted to the default build. Health/weapon HUD and radar remain excluded.
+Rechecked the source and latest CI matrix. All six baseline/selector/race builds passed for ARM32 and ARM64 in run 52967664964. Refined the selector text bounds to target the clothing list and avoid the separate instruction box. This selector-bound refinement is awaiting its new CI build. No new runtime result has been reported for the v0.1.3 Information Text baseline yet, so the selector and race previews remain isolated and are not being combined or promoted to the default build. Health/weapon HUD and radar remain excluded.
