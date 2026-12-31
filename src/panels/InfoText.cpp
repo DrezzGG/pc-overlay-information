@@ -29,7 +29,8 @@ namespace
             return;
         }
 
-        const CFontDetails previous = CFont::Details();
+        // "Details" is an object-like accessor macro in the PSDK.
+        const CFontDetails previous = CFont::Details;
 
         if(selectorText)
         {
@@ -58,7 +59,7 @@ namespace
         }
 
         PCOverlay_PrintString(x, y, text);
-        CFont::Details() = previous;
+        CFont::Details = previous;
     }
 }
 
