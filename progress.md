@@ -6,11 +6,11 @@ AML plugin for GTA San Andreas Android:
 - GTA SA 2.00 / ARM32 (armeabi-v7a)
 - GTA SA 2.10 / ARM64 (arm64-v8a)
 
-The project only restyles existing UI. It must preserve original gameplay data and behavior. No external texture assets are planned.
+The plugin restyles existing UI only. It must preserve original gameplay data and behavior. No external texture assets are planned.
 
 ## Exact feature scope
 
-1. Information text — PC-like presentation for native on-screen information text.
+1. Information text — PC-like presentation for native information/subtitle text.
 2. Selector menu — PC-like presentation for the existing selector list.
 3. Race HUD — PC-like lower-right race position and timer.
 
@@ -22,35 +22,41 @@ The project only restyles existing UI. It must preserve original gameplay data a
 
 No code should hook, draw over, reposition, or otherwise modify these elements.
 
-## Current diagnostic build: 0.1.2 SAFE BOOT
+## Phase 0 — Safe Bootstrap 0.1.2
 
-- [x] Removed the mistakenly-added HealthHud source module.
-- [x] Removed all feature hook installation calls from startup.
-- [x] Excluded experimental UI-hook translation units from the NDK build.
-- [x] Kept AML registration and logger only.
-- [ ] Confirm GTA SA 2.00 ARM32 reaches the front-end menu using the new safe-build artifact.
-- [ ] Confirm GTA SA 2.10 ARM64 reaches the front-end menu using the new safe-build artifact.
+- [x] AML registration and logger load.
+- [x] User confirmed GTA SA 2.00 ARM32 reaches the main menu.
+- [x] Safe bootstrap has no UI hooks or drawing.
 
-The 0.1.2 diagnostic build intentionally has no visible UI changes. It is only to confirm that the AML plugin registration/bootstrap itself is safe.
+## Phase 1 — Information Text 0.1.3
 
-## Build validation
+- [x] Enable only the native CFont print hook.
+- [x] Limit styling to bottom-centre information/subtitle coordinates.
+- [x] Pass unrelated text through unchanged.
+- [x] Save and restore the CFont state after the styled draw.
+- [x] Check symbol resolution, hook result, and original function pointer.
+- [ ] Build ARM32 with Android NDK.
+- [ ] Build ARM64 with Android NDK.
+- [ ] User test on GTA SA 2.00 ARM32: reaches menu without black screen.
+- [ ] User test: information/subtitle text visibly uses PC-like style.
+- [ ] Confirm no visual changes to health/weapon HUD or radar.
 
-- [x] Earlier CI build passed ARM32 (armeabi-v7a).
-- [x] Earlier CI build passed ARM64 (arm64-v8a).
-- [ ] Rebuild safe mode for ARM32.
-- [ ] Rebuild safe mode for ARM64.
+## Phase 2 — Selector Menu
 
-Earlier build success only confirmed compilation. It did not prove in-game startup or rendering stability.
+- [ ] Enable only after Phase 1 passes in-game.
+- [ ] Identify selector draw context without broad global menu hooks.
+- [ ] Preserve native menu navigation and selection behavior.
 
-## Next isolated activation sequence
+## Phase 3 — Race HUD
 
-After safe boot is confirmed in-game:
-1. Information text hook only.
-2. Selector menu styling, reusing the verified text path.
-3. Race HUD styling with a specific race-state guard.
+- [ ] Enable only after Phase 2 passes.
+- [ ] Identify native race position/time drawing context.
+- [ ] Preserve original race values and only restyle the lower-right panel.
 
-Each step must boot to the game menu before the next is enabled.
+## Validation notes
+
+A successful NDK build confirms compilation only. Runtime safety and visual correctness must be confirmed in the actual game. Each phase is enabled separately to isolate any regression.
 
 ## Latest update
 
-Reported issue: GTA SA 2.00 ARM32 stays on a black screen when the plugin is installed. Added a 0.1.2 safe-bootstrap build with all game/UI hooks disabled to isolate the startup failure. Runtime confirmation is still pending.
+The user confirmed the 0.1.2 safe bootstrap opens GTA SA 2.00. Started Phase 1 by enabling only bottom-centre Information Text styling. Selector, Race HUD, health/weapon HUD, and radar remain inactive/untouched.
