@@ -30,7 +30,7 @@ Install Android NDK r26 or newer, then set ANDROID_NDK_HOME.
 Linux/macOS:
 
     export ANDROID_NDK_HOME=/path/to/android-ndk
-    ./build.sh
+    sh build.sh
 
 Windows PowerShell:
 
