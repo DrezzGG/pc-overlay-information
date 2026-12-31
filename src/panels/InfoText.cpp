@@ -85,7 +85,8 @@ namespace
         if(isRaceText)
         {
             RaceHud::DrawBackdrop(x, y, screenW, screenH);
-            CFont::PCSetFontStyle(FONT_GOTHIC);
+            // Use the regular UI face; FONT_GOTHIC is the blackletter face shown in the bug screenshot.
+            CFont::PCSetFontStyle(FONT_MENU);
             CFont::SetProportional(true);
             CFont::SetScale(0.40f * screenW / 640.0f, 0.74f * screenH / 448.0f);
             ApplyModShadow();
