@@ -40,22 +40,26 @@ No code should hook, draw over, reposition, or otherwise modify these elements.
 - [ ] User test: information/subtitle text visibly uses PC-like style.
 - [ ] Confirm no visual changes to health/weapon HUD or radar.
 
-## Phase 2 — Selector Menu (optional preview)
+## Phase 2 — Selector Menu preview
 
 - [x] Add clothes-only context guard using native CShopping price section.
 - [x] Restrict styling to left-side selector text bounds.
-- [x] Make selector opt-in at compile time; default build keeps it off.
-- [x] Build ARM32 selector preview (CI run 52966748277 passed).
-- [x] Build ARM64 selector preview (CI run 52966748277 passed).
-- [ ] User test selector preview after Phase 1 baseline is confirmed stable.
+- [x] Compile selector separately from the baseline.
+- [x] Build ARM32 and ARM64 selector variants (CI run 52966748277 passed).
+- [ ] User test selector variant after Phase 1 baseline is confirmed stable.
 - [ ] Confirm navigation/highlight/selected item remain native.
 
-## Phase 3 — Race HUD
+## Phase 3 — Race HUD preview
 
-- [ ] Find a race-specific native drawing/state context.
-- [ ] Replace the old coordinate-only lower-right classifier.
-- [ ] Preserve original position and timer values.
-- [ ] Enable only after Phase 2 selector behavior is confirmed.
+- [x] Replace broad coordinate-only filter with strict text-pattern detection.
+- [x] Detect racer position strings in the form n/n.
+- [x] Detect timer strings in the form m:ss.
+- [x] Restrict detection to lower-right race panel bounds.
+- [x] Preserve original position and timer text values.
+- [ ] Build ARM32 race variant.
+- [ ] Build ARM64 race variant.
+- [ ] Confirm detection against the in-game race screenshot.
+- [ ] Confirm unrelated lower-right information is not restyled.
 
 ## Validation notes
 
@@ -63,4 +67,4 @@ A successful NDK build confirms compilation only. Runtime safety and visual corr
 
 ## Latest update
 
-Prepared an opt-in clothing selector preview. All four CI variants passed in [run 52966748277](https://github.com/DrezzGG/pc-overlay-information/actions/runs/52966748277): ARM32/ARM64 with selector disabled and enabled. The default artifact still contains Information Text only; selector preview artifacts use PC_OVERLAY_ENABLE_SELECTOR=1. Race HUD remains disabled because a coordinate-only classifier can accidentally restyle unrelated UI. Health/weapon HUD and radar remain untouched.
+Prepared an isolated Race HUD preview. It styles only n/n position strings or m:ss timers inside the lower-right race-panel region. The build matrix now produces baseline, selector, and race variants for ARM32 and ARM64. Health/weapon HUD and radar remain untouched.
