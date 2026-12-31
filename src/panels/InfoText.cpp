@@ -51,6 +51,7 @@ namespace
 
         const CFontDetails previous = CFont::Details;
 
+#if defined(PC_OVERLAY_ENABLE_RACE) && PC_OVERLAY_ENABLE_RACE
         if(isRaceText)
         {
             RaceHud::DrawBackdrop(x, y, screenW, screenH);
@@ -62,7 +63,9 @@ namespace
             CFont::SetDropShadowPosition(1);
             CFont::SetEdge(2);
         }
-        else if(isSelectorText)
+        else
+#endif
+        if(isSelectorText)
         {
             CFont::PCSetFontStyle(FONT_MENU);
             CFont::SetOrientation(ALIGN_LEFT);
